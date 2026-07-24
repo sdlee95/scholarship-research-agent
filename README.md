@@ -58,6 +58,10 @@ report/              편집장 종합 초안 + 확정 목차·스토리라인
 README.md            이 문서
 ```
 
+## 감사 루프 · HWPX 출력 (확장)
+- **감사 담당 [`auditor`](.claude/agents/auditor.md)** 가 보고서를 검토(`검토의견_vN.md`)하고 **편집장**이 반영해 다음 버전(`보고서_v(N+1).md`)을 쓰는 **개정 루프**를 [/audit-loop](.claude/commands/audit-loop.md)로 돌립니다. 멈춤 조건 기본값은 **3회 왕복**(정의: `auditor.md`).
+- **HWPX 출력은 프로젝트 내 스킬 [`hwpx-plan-report`](.claude/skills/hwpx-plan-report)** 를 사용합니다(부산대 공식 「추진계획」 서식, `builder.py` placeholder 치환). 보고서 유형이 추진계획과 다르면 장 제목·표를 재배치해 골격에 매핑합니다.
+
 ## 주의
-- 프로젝트 폴더의 `*.hwpx` 등 **다른 세션에서 작업 중인 한글 파일은 건드리지 않습니다.**
-- 이 에이전트의 책임 범위는 **'목차·스토리라인 확정'까지**입니다.
+- HWPX 스킬(`hwpx-plan-report`)은 **읽기 전용으로 사용**하며 템플릿·빌더 파일 자체는 수정하지 않습니다.
+- 회차별 산출물(보고서·검토의견)은 별도 파일로 남기고 **회차마다 GitHub에 푸시**합니다.
